@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSD 2nd Year Timetable Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Theme Toggle -->
+        <div class="theme-toggle">
+            <button class="theme-btn" id="theme-toggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+
+        <header>
+            <h1>Timetable Builder</h1>
+            <p class="subtitle">CSD 2nd Year • Spring 2026</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Course Selection Panel -->
+            <aside class="course-panel">
+                <h2>Available Courses</h2>
+                
+                <!-- Compulsory Courses -->
+                <div class="course-section">
+                    <h3 class="section-title compulsory clickable" id="select-all-compulsory">
+                        Compulsory Courses
+                    </h3>
+                    <div class="course-list" id="compulsory-courses">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Theory/Foundations Electives -->
+                <div class="course-section">
+                    <h3 class="section-title theory">Theory/Foundations Electives</h3>
+                    <p class="section-note">Pick at least 1 course (Limit: 90 per course)</p>
+                    <div class="course-list" id="theory-courses">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Systems/Applications Electives -->
+                <div class="course-section">
+                    <h3 class="section-title systems">Systems/Applications Electives</h3>
+                    <p class="section-note">Pick at least 1 course (Limit: 90 per course)</p>
+                    <div class="course-list" id="systems-courses">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Timetable Grid -->
+            <main class="timetable-container">
+                <div class="timetable-header">
+                    <h2>Your Timetable</h2>
+                    <div class="timetable-actions">
+                        <div class="toggle-switch">
+                            <div class="toggle-slider" id="toggle-slider"></div>
+                            <button class="toggle-option active" data-filter="all">All</button>
+                            <button class="toggle-option" data-filter="H1">H1</button>
+                            <button class="toggle-option" data-filter="H2">H2</button>
+                        </div>
+                        <button id="clear-btn" class="btn btn-secondary">Clear All</button>
+                        <button id="export-btn" class="btn btn-primary">Export Text</button>
+                        <button id="download-img-btn" class="btn btn-primary">Download Image</button>
+                    </div>
+                </div>
+                
+                <div class="timetable-wrapper">
+                    <table class="timetable" id="timetable">
+                        <thead>
+                            <tr>
+                                <th class="time-header">Slot / Time</th>
+                                <th>Mon (A)</th>
+                                <th>Tue (B)</th>
+                                <th>Wed (C)</th>
+                                <th>Thu (A)</th>
+                                <th>Fri (B)</th>
+                                <th>Sat (C)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timetable-body">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="summary-section">
+                    <h3>Schedule Summary</h3>
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <span class="summary-label">Total Credits</span>
+                            <span class="summary-value" id="total-credits">0</span>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-label">Courses Selected</span>
+                            <span class="summary-value" id="courses-count">0</span>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-label">Theory Electives</span>
+                            <span class="summary-value" id="theory-count">0</span>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-label">Systems Electives</span>
+                            <span class="summary-value" id="systems-count">0</span>
+                        </div>
+                    </div>
+                    <div id="selected-courses-list" class="selected-courses">
+                        <h4>Selected Courses:</h4>
+                        <ul id="selected-list"></ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Conflict Modal -->
+        <div id="conflict-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>Schedule Conflict!</h3>
+                <p id="conflict-message"></p>
+                <button class="btn btn-primary" id="conflict-ok">OK</button>
+            </div>
+        </div>
+
+        <!-- Course Details Modal -->
+        <div id="course-details-modal" class="modal course-modal">
+            <div class="modal-content course-modal-content">
+                <span class="close-modal close-course-modal">&times;</span>
+                <div class="course-modal-header">
+                    <span class="course-modal-code" id="modal-course-code"></span>
+                    <h2 id="modal-course-name"></h2>
+                    <div class="course-modal-meta">
+                        <span class="meta-badge credits" id="modal-credits"></span>
+                        <span class="meta-badge ltp" id="modal-ltp"></span>
+                        <span class="meta-badge half" id="modal-half"></span>
+                    </div>
+                    <p class="course-modal-instructor" id="modal-instructor"></p>
+                </div>
+                <div class="course-modal-body">
+                    <div class="course-section-detail" id="modal-prereq-section">
+                        <h4>Prerequisites</h4>
+                        <p id="modal-prereq"></p>
+                    </div>
+                    <div class="course-section-detail">
+                        <h4>Description</h4>
+                        <p id="modal-description"></p>
+                    </div>
+                    <div class="course-section-detail" id="modal-grading-section">
+                        <h4>Grading Scheme</h4>
+                        <ul id="modal-grading"></ul>
+                    </div>
+                    <div class="course-section-detail" id="modal-topics-section">
+                        <h4>Topics Covered</h4>
+                        <ul id="modal-topics"></ul>
+                    </div>
+                </div>
+                <div class="course-modal-footer">
+                    <button class="btn btn-secondary" id="course-modal-close">Close</button>
+                    <button class="btn btn-primary" id="course-modal-select">Select Course</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

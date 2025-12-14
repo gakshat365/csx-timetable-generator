@@ -1,0 +1,974 @@
+/* Apple-inspired Design System */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Light Mode (Default) - Apple SF Pro inspired */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f7;
+    --bg-tertiary: #e8e8ed;
+    --bg-elevated: #ffffff;
+    --text-primary: #1d1d1f;
+    --text-secondary: #86868b;
+    --text-tertiary: #aeaeb2;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --border-color-strong: rgba(0, 0, 0, 0.12);
+    --accent-color: #0071e3;
+    --accent-hover: #0077ed;
+    --accent-light: rgba(0, 113, 227, 0.1);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+    --blur-bg: rgba(255, 255, 255, 0.72);
+    
+    /* Course Colors */
+    --compulsory-bg: linear-gradient(135deg, #bf5af2 0%, #da8fff 100%);
+    --compulsory-text: #ffffff;
+    --theory-bg: linear-gradient(135deg, #0a84ff 0%, #5ac8fa 100%);
+    --theory-text: #ffffff;
+    --systems-bg: linear-gradient(135deg, #30d158 0%, #63e884 100%);
+    --systems-text: #ffffff;
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+    --transition-slow: 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    
+    /* Border Radius - Apple style */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 980px;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+    --bg-primary: #000000;
+    --bg-secondary: #1c1c1e;
+    --bg-tertiary: #2c2c2e;
+    --bg-elevated: #1c1c1e;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-tertiary: #636366;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-color-strong: rgba(255, 255, 255, 0.15);
+    --accent-color: #0a84ff;
+    --accent-hover: #409cff;
+    --accent-light: rgba(10, 132, 255, 0.15);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
+    --blur-bg: rgba(28, 28, 30, 0.72);
+}
+
+/* SF Pro Font Stack */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background var(--transition-normal), color var(--transition-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 30px 0 40px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.theme-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.theme-btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.theme-btn:active {
+    transform: scale(0.95);
+}
+
+/* Main Layout */
+.main-content {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+}
+
+/* Course Panel - Apple Card Style */
+.course-panel {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    height: fit-content;
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    position: sticky;
+    top: 20px;
+    border: 1px solid var(--border-color);
+    transition: background var(--transition-normal), border-color var(--transition-normal);
+}
+
+.course-panel h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+}
+
+.course-section {
+    margin-bottom: 28px;
+}
+
+.section-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.section-title.clickable {
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.section-title.clickable:hover {
+    transform: scale(1.01);
+    filter: brightness(1.05);
+}
+
+.section-title.clickable:active {
+    transform: scale(0.99);
+}
+
+.select-hint {
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: none;
+    opacity: 0.85;
+    background: rgba(255,255,255,0.25);
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    letter-spacing: 0;
+}
+
+.section-title.compulsory {
+    background: var(--compulsory-bg);
+    color: var(--compulsory-text);
+}
+
+.section-title.theory {
+    background: var(--theory-bg);
+    color: var(--theory-text);
+}
+
+.section-title.systems {
+    background: var(--systems-bg);
+    color: var(--systems-text);
+}
+
+.section-note {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    padding-left: 4px;
+}
+
+.course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Course Item - Apple List Style */
+.course-item {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.course-item:hover {
+    background: var(--bg-tertiary);
+    transform: translateX(2px);
+}
+
+.course-item:active {
+    transform: scale(0.98);
+}
+
+.course-item.selected {
+    background: var(--accent-light);
+    border-color: var(--accent-color);
+}
+
+.course-item.compulsory { border-left: 3px solid #bf5af2; }
+.course-item.theory { border-left: 3px solid #0a84ff; }
+.course-item.systems { border-left: 3px solid #30d158; }
+
+.course-code {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    letter-spacing: -0.01em;
+}
+
+.course-name {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin: 4px 0;
+    line-height: 1.35;
+    font-weight: 500;
+}
+
+.course-info {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.course-credits {
+    display: inline-block;
+    background: var(--accent-color);
+    color: white;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.course-half {
+    display: inline-block;
+    background: var(--text-secondary);
+    color: white;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-top: 6px;
+    margin-left: 4px;
+}
+
+/* Timetable Container */
+.timetable-container {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    transition: background var(--transition-normal), border-color var(--transition-normal);
+}
+
+.timetable-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.timetable-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.timetable-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Apple-style Segmented Control */
+.toggle-switch {
+    display: flex;
+    position: relative;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(33.333% - 2px);
+    height: calc(100% - 6px);
+    background: var(--bg-elevated);
+    border-radius: 6px;
+    transition: transform var(--transition-slow);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+[data-theme="dark"] .toggle-slider {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-slider.pos-1 { transform: translateX(0); }
+.toggle-slider.pos-2 { transform: translateX(100%); }
+.toggle-slider.pos-3 { transform: translateX(200%); }
+
+.toggle-option {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+    position: relative;
+    z-index: 2;
+    min-width: 50px;
+}
+
+.toggle-option.active {
+    color: var(--text-primary);
+}
+
+/* Apple-style Buttons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: scale(1.02);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--border-color-strong);
+    transform: scale(1.02);
+}
+
+.btn-secondary:active {
+    transform: scale(0.98);
+}
+
+/* Timetable */
+.timetable-wrapper {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+}
+
+.timetable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 900px;
+}
+
+.timetable th,
+.timetable td {
+    padding: 10px 8px;
+    text-align: center;
+    vertical-align: top;
+    min-width: 100px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.timetable th {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 14px 8px;
+    position: sticky;
+    top: 0;
+}
+
+.timetable th:first-child {
+    border-radius: var(--radius-md) 0 0 0;
+}
+
+.timetable th:last-child {
+    border-radius: 0 var(--radius-md) 0 0;
+}
+
+.time-header {
+    min-width: 90px !important;
+}
+
+.timetable td {
+    height: 80px;
+    background: var(--bg-elevated);
+    transition: background var(--transition-fast);
+}
+
+.timetable tr:last-child td:first-child {
+    border-radius: 0 0 0 var(--radius-md);
+}
+
+.timetable tr:last-child td:last-child {
+    border-radius: 0 0 var(--radius-md) 0;
+}
+
+.time-cell {
+    background: var(--bg-secondary) !important;
+    font-weight: 500;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    border-right: 1px solid var(--border-color);
+}
+
+.time-cell strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    margin-bottom: 2px;
+}
+
+.timetable-slot {
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px;
+}
+
+.slot-course {
+    width: 100%;
+    padding: 8px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 0.7rem;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.slot-course:hover {
+    transform: scale(1.03);
+    filter: brightness(1.05);
+}
+
+.slot-course:active {
+    transform: scale(0.97);
+}
+
+.slot-course.compulsory {
+    background: var(--compulsory-bg);
+    color: var(--compulsory-text);
+}
+
+.slot-course.theory {
+    background: var(--theory-bg);
+    color: var(--theory-text);
+}
+
+.slot-course.systems {
+    background: var(--systems-bg);
+    color: var(--systems-text);
+}
+
+.slot-code {
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.slot-name {
+    font-size: 0.65rem;
+    opacity: 0.9;
+    margin-top: 2px;
+}
+
+.slot-room {
+    font-size: 0.6rem;
+    opacity: 0.85;
+    margin-top: 2px;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 6px;
+    border-radius: var(--radius-full);
+    display: inline-block;
+}
+
+/* Lunch Break */
+.lunch-break {
+    background: var(--bg-tertiary) !important;
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Summary Section */
+.summary-section {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border-color);
+}
+
+.summary-section h3 {
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background: var(--bg-secondary);
+    padding: 18px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    transition: background var(--transition-normal);
+}
+
+.summary-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.summary-value {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    letter-spacing: -0.02em;
+}
+
+.selected-courses {
+    background: var(--bg-secondary);
+    padding: 18px;
+    border-radius: var(--radius-md);
+}
+
+.selected-courses h4 {
+    margin-bottom: 14px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.selected-courses ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.selected-courses li {
+    background: var(--accent-color);
+    color: white;
+    padding: 7px 14px;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all var(--transition-fast);
+}
+
+.selected-courses li:hover {
+    filter: brightness(1.1);
+}
+
+.selected-courses li .remove-course {
+    cursor: pointer;
+    opacity: 0.7;
+    font-size: 0.9rem;
+    transition: opacity var(--transition-fast);
+}
+
+.selected-courses li .remove-course:hover {
+    opacity: 1;
+}
+
+/* Modal - Apple Sheet Style */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background: var(--bg-elevated);
+    margin: 12% auto;
+    padding: 32px;
+    border-radius: var(--radius-xl);
+    max-width: 400px;
+    text-align: center;
+    animation: modalSlide 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+}
+
+@keyframes modalSlide {
+    from {
+        transform: translateY(-30px) scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-content h3 {
+    margin-bottom: 16px;
+    color: #ff453a;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.close-modal {
+    float: right;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: var(--text-tertiary);
+    transition: color var(--transition-fast);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close-modal:hover {
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+}
+
+#conflict-message {
+    margin-bottom: 24px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .course-panel {
+        position: static;
+        max-height: none;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.75rem;
+    }
+
+    .timetable-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .timetable-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+/* Scrollbar - Apple Style */
+.course-panel::-webkit-scrollbar,
+.timetable-wrapper::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.course-panel::-webkit-scrollbar-track,
+.timetable-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.course-panel::-webkit-scrollbar-thumb,
+.timetable-wrapper::-webkit-scrollbar-thumb {
+    background: var(--text-tertiary);
+    border-radius: var(--radius-full);
+}
+
+.course-panel::-webkit-scrollbar-thumb:hover,
+.timetable-wrapper::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Capturing mode for image export */
+.timetable-wrapper.capturing {
+    overflow: visible !important;
+}
+
+.timetable-wrapper.capturing .timetable {
+    min-width: unset !important;
+}
+
+/* Course Details Modal */
+.course-modal .modal-content.course-modal-content {
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    text-align: left;
+    padding: 0;
+    margin: 5% auto;
+}
+
+.course-modal-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    background: var(--bg-elevated);
+    z-index: 10;
+}
+
+.course-modal-code {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    background: var(--accent-light);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+}
+
+.course-modal-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+}
+
+.course-modal-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.meta-badge {
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+}
+
+.meta-badge.credits {
+    background: linear-gradient(135deg, #bf5af2 0%, #da8fff 100%);
+    color: white;
+}
+
+.meta-badge.half {
+    background: linear-gradient(135deg, #ff9f0a 0%, #ffb340 100%);
+    color: white;
+}
+
+.course-modal-instructor {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.course-modal-instructor::before {
+    content: "👤 ";
+}
+
+.course-modal-body {
+    padding: 20px 28px;
+}
+
+.course-section-detail {
+    margin-bottom: 24px;
+}
+
+.course-section-detail:last-child {
+    margin-bottom: 0;
+}
+
+.course-section-detail h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    letter-spacing: 0.01em;
+}
+
+.course-section-detail p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.course-section-detail ul {
+    list-style: none;
+    padding: 0;
+}
+
+.course-section-detail ul li {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    padding: 6px 0 6px 20px;
+    position: relative;
+    line-height: 1.5;
+}
+
+.course-section-detail ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.course-modal-footer {
+    padding: 20px 28px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    position: sticky;
+    bottom: 0;
+    background: var(--bg-elevated);
+}
+
+.course-modal-footer .btn {
+    min-width: 120px;
+}
+
+/* Course item double-click hint */
+.course-item {
+    cursor: pointer;
+    user-select: none;
+}
+
+.course-item::after {
+    content: "Double-click for details";
+    display: block;
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+    margin-top: 6px;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.course-item:hover::after {
+    opacity: 1;
+}
+
+/* Hide prereq/grading sections when empty */
+.course-section-detail.hidden {
+    display: none;
+}
+
+/* Close button in course modal */
+.close-course-modal {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+}
+
